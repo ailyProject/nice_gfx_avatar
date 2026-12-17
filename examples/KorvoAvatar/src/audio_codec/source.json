@@ -1,0 +1,812 @@
+{
+  "recordedAt": "2026-10-31T16:29:24.875Z",
+  "status": "derived-source-prepared-not-compiled",
+  "upstream": {
+    "repository": "https://github.com/espressif/esp-adf",
+    "commit": "af7b72fb2b73d4f513d3cede01c13518ab216735",
+    "component": "components/esp_codec_dev",
+    "version": "1.6.2",
+    "license": "Apache-2.0"
+  },
+  "scope": "Fixed-source derivative with component-relative includes, the recorded error/timeout patches, and current ESP-IDF drivers for the Korvo example.",
+  "files": [
+    {
+      "upstreamPath": "LICENSE",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/LICENSE",
+      "upstreamSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "upstreamBytes": 11358,
+      "derivedPath": "LICENSE",
+      "derivedSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "derivedBytes": 11358,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "idf_component.yml",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/idf_component.yml",
+      "upstreamSha256": "9dd7a138168c204229f401970d8ce4526a8949285e04529fb833cf82366a7cb0",
+      "upstreamBytes": 195,
+      "derivedPath": "upstream/idf_component.yml",
+      "derivedSha256": "9dd7a138168c204229f401970d8ce4526a8949285e04529fb833cf82366a7cb0",
+      "derivedBytes": 195,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "Kconfig",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/Kconfig",
+      "upstreamSha256": "64b2b9e8803189e548b1871a3fd64d70d2c25304cac06d51b01268ce8de68625",
+      "upstreamBytes": 2996,
+      "derivedPath": "upstream/Kconfig",
+      "derivedSha256": "64b2b9e8803189e548b1871a3fd64d70d2c25304cac06d51b01268ce8de68625",
+      "derivedBytes": 2996,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "CMakeLists.txt",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/CMakeLists.txt",
+      "upstreamSha256": "4a74e728bc174e6afc605dcc935f489332baabdaab1d10662b862c9365daea10",
+      "upstreamBytes": 3520,
+      "derivedPath": "upstream/CMakeLists.txt",
+      "derivedSha256": "4a74e728bc174e6afc605dcc935f489332baabdaab1d10662b862c9365daea10",
+      "derivedBytes": 3520,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "esp_codec_dev.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/esp_codec_dev.c",
+      "upstreamSha256": "fc9fafbb591cb3509ac0b4b51445c18b75b90bf0063e3917a951983d28c6153b",
+      "upstreamBytes": 18450,
+      "derivedPath": "esp_codec_dev.c",
+      "derivedSha256": "bb90a85077448dfc75babee98669b9e18ef9db3229eb35873e3a1dd0a870b2c7",
+      "derivedBytes": 19020,
+      "includeRelocations": [
+        {
+          "line": 8,
+          "from": "esp_codec_dev.h",
+          "to": "include/esp_codec_dev.h"
+        },
+        {
+          "line": 9,
+          "from": "audio_codec_if.h",
+          "to": "interface/audio_codec_if.h"
+        },
+        {
+          "line": 10,
+          "from": "audio_codec_data_if.h",
+          "to": "interface/audio_codec_data_if.h"
+        },
+        {
+          "line": 11,
+          "from": "audio_codec_sw_vol.h",
+          "to": "audio_codec_sw_vol.h"
+        },
+        {
+          "line": 12,
+          "from": "codec_dev_mirror.h",
+          "to": "codec_dev_mirror.h"
+        }
+      ],
+      "semanticPatches": [
+        "propagate-open-format-enable-errors-and-unwind-partial-state"
+      ]
+    },
+    {
+      "upstreamPath": "codec_dev_mirror.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/codec_dev_mirror.c",
+      "upstreamSha256": "a5137c2498f8f74e334cc6bdb0c3baa181e3b10c852122e0f378adbc55860fc3",
+      "upstreamBytes": 5130,
+      "derivedPath": "codec_dev_mirror.c",
+      "derivedSha256": "0cd91f62f22bc9209713a195405e08b841686bc7eab3fb051955098af5b23ee7",
+      "derivedBytes": 5138,
+      "includeRelocations": [
+        {
+          "line": 15,
+          "from": "codec_dev_mirror.h",
+          "to": "codec_dev_mirror.h"
+        },
+        {
+          "line": 16,
+          "from": "esp_codec_dev_types.h",
+          "to": "include/esp_codec_dev_types.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "esp_codec_dev_vol.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/esp_codec_dev_vol.c",
+      "upstreamSha256": "3ec591e1757b331832c2b68c267bc18d0c6edc8b2a6933184c16935ca9ba102c",
+      "upstreamBytes": 2054,
+      "derivedPath": "esp_codec_dev_vol.c",
+      "derivedSha256": "4761ce4c08b207978313f4f57928738d5325d96a62c7078123618e4ea092368d",
+      "derivedBytes": 2062,
+      "includeRelocations": [
+        {
+          "line": 7,
+          "from": "esp_codec_dev_vol.h",
+          "to": "include/esp_codec_dev_vol.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "esp_codec_dev_if.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/esp_codec_dev_if.c",
+      "upstreamSha256": "f186e338082f101513ea058b9283697ba33602bbf55f133640c8fa0746880d21",
+      "upstreamBytes": 1539,
+      "derivedPath": "esp_codec_dev_if.c",
+      "derivedSha256": "ea6351edaa9c1c09e55d38e5f52553cf1b1b8a1c8c11ae81edb4a04081ac22c6",
+      "derivedBytes": 1589,
+      "includeRelocations": [
+        {
+          "line": 8,
+          "from": "audio_codec_if.h",
+          "to": "interface/audio_codec_if.h"
+        },
+        {
+          "line": 9,
+          "from": "audio_codec_ctrl_if.h",
+          "to": "interface/audio_codec_ctrl_if.h"
+        },
+        {
+          "line": 10,
+          "from": "audio_codec_data_if.h",
+          "to": "interface/audio_codec_data_if.h"
+        },
+        {
+          "line": 11,
+          "from": "audio_codec_gpio_if.h",
+          "to": "interface/audio_codec_gpio_if.h"
+        },
+        {
+          "line": 12,
+          "from": "audio_codec_vol_if.h",
+          "to": "interface/audio_codec_vol_if.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "audio_codec_sw_vol.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/audio_codec_sw_vol.c",
+      "upstreamSha256": "b8951fa4db5f32fe01315cc8b657f2a82a99fb1076d17ee87f866622addf7385",
+      "upstreamBytes": 4053,
+      "derivedPath": "audio_codec_sw_vol.c",
+      "derivedSha256": "b8951fa4db5f32fe01315cc8b657f2a82a99fb1076d17ee87f866622addf7385",
+      "derivedBytes": 4053,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "audio_codec_sw_vol.h",
+          "to": "audio_codec_sw_vol.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "platform/audio_codec_gpio.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/platform/audio_codec_gpio.c",
+      "upstreamSha256": "e1ab940c14cbb509350b8fa9bcd3f8bae8fa0756b5bd0fe90222a866fd41c05a",
+      "upstreamBytes": 1673,
+      "derivedPath": "platform/audio_codec_gpio.c",
+      "derivedSha256": "29cdef5a0fc3e211359c4e2158337f87cd7350c30c7f88d272868c2cac7cfd85",
+      "derivedBytes": 1697,
+      "includeRelocations": [
+        {
+          "line": 6,
+          "from": "audio_codec_gpio_if.h",
+          "to": "../interface/audio_codec_gpio_if.h"
+        },
+        {
+          "line": 7,
+          "from": "esp_codec_dev_types.h",
+          "to": "../include/esp_codec_dev_types.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "platform/audio_codec_data_i2s.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/platform/audio_codec_data_i2s.c",
+      "upstreamSha256": "b30d62d4e3e4a2dbfcdb95c6b137109f88997a19281236c6f8fe16a8f52dc9d7",
+      "upstreamBytes": 30470,
+      "derivedPath": "platform/audio_codec_data_i2s.c",
+      "derivedSha256": "181a2f84e31e8170bd04f1ab75a5afdb8ad5f3509e1745fdf5d12e7fefd5e19c",
+      "derivedBytes": 29138,
+      "includeRelocations": [
+        {
+          "line": 8,
+          "from": "audio_codec_data_if.h",
+          "to": "../interface/audio_codec_data_if.h"
+        },
+        {
+          "line": 9,
+          "from": "esp_codec_dev_defaults.h",
+          "to": "../include/esp_codec_dev_defaults.h"
+        },
+        {
+          "line": 20,
+          "from": "esp_codec_dev_os.h",
+          "to": "../include/esp_codec_dev_os.h"
+        }
+      ],
+      "semanticPatches": [
+        "bounded-10ms-write-strict-byte-count-and-no-reconfig-false-success",
+        "use-current-esp-idf-drivers"
+      ]
+    },
+    {
+      "upstreamPath": "platform/audio_codec_ctrl_i2c.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/platform/audio_codec_ctrl_i2c.c",
+      "upstreamSha256": "89d1340f040d03743808ba924f9e21ae671ac6208f1f08783ed25b281eb5d838",
+      "upstreamBytes": 7694,
+      "derivedPath": "platform/audio_codec_ctrl_i2c.c",
+      "derivedSha256": "0a4c7138b280355f835b0417055fffd9bd80b00642f4f721a63dd82ea653ad46",
+      "derivedBytes": 5481,
+      "includeRelocations": [
+        {
+          "line": 6,
+          "from": "audio_codec_ctrl_if.h",
+          "to": "../interface/audio_codec_ctrl_if.h"
+        },
+        {
+          "line": 7,
+          "from": "esp_codec_dev_defaults.h",
+          "to": "../include/esp_codec_dev_defaults.h"
+        }
+      ],
+      "semanticPatches": [
+        "use-current-esp-idf-drivers"
+      ]
+    },
+    {
+      "upstreamPath": "platform/audio_codec_ctrl_spi.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/platform/audio_codec_ctrl_spi.c",
+      "upstreamSha256": "c4dcd3528ffef6dcb4c25bcd79867595a2eda50818e47965ac21e776489f2120",
+      "upstreamBytes": 5455,
+      "derivedPath": "platform/audio_codec_ctrl_spi.c",
+      "derivedSha256": "5add482dd0702cc379d23f2a7e30df99de4e7784631d2ba04ed94327bce81dcb",
+      "derivedBytes": 5184,
+      "includeRelocations": [
+        {
+          "line": 7,
+          "from": "audio_codec_ctrl_if.h",
+          "to": "../interface/audio_codec_ctrl_if.h"
+        },
+        {
+          "line": 8,
+          "from": "esp_codec_dev_defaults.h",
+          "to": "../include/esp_codec_dev_defaults.h"
+        }
+      ],
+      "semanticPatches": [
+        "use-current-esp-idf-drivers"
+      ]
+    },
+    {
+      "upstreamPath": "platform/esp_codec_dev_os.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/platform/esp_codec_dev_os.c",
+      "upstreamSha256": "c201cd789b0c5fbd85fc4d1702e28c472b0bdac40e333a879e64477693b49993",
+      "upstreamBytes": 1047,
+      "derivedPath": "platform/esp_codec_dev_os.c",
+      "derivedSha256": "fe7a9dd286883d79b7dea38e15f27e9eb030ec64d0237800eafc5a6fccef2ba7",
+      "derivedBytes": 1058,
+      "includeRelocations": [
+        {
+          "line": 10,
+          "from": "esp_codec_dev_os.h",
+          "to": "../include/esp_codec_dev_os.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "device/common/codec_ref_mgr.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/device/common/codec_ref_mgr.c",
+      "upstreamSha256": "d55e32d32cb7c421e54734b91b54f0f32584115ad769ff6fa0bf547edafe174d",
+      "upstreamBytes": 4628,
+      "derivedPath": "device/common/codec_ref_mgr.c",
+      "derivedSha256": "4b73f544fe9fa8f3e3aad6add0907ddcd2c1d1a6b87a6c689b4407a029e6575a",
+      "derivedBytes": 4658,
+      "includeRelocations": [
+        {
+          "line": 14,
+          "from": "codec_ref_mgr.h",
+          "to": "../priv_include/codec_ref_mgr.h"
+        },
+        {
+          "line": 15,
+          "from": "esp_codec_dev_os.h",
+          "to": "../../include/esp_codec_dev_os.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "device/es8389/es8389.c",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/device/es8389/es8389.c",
+      "upstreamSha256": "adae6a695cb27134f0a61fc744c48d815103eba8d44cd38e9825c20f5d1624da",
+      "upstreamBytes": 41198,
+      "derivedPath": "device/es8389/es8389.c",
+      "derivedSha256": "7d8f7a4162bbd1d638575ef55af8cce5c700e271e50087311f3bb9ebe9d4d6ef",
+      "derivedBytes": 41453,
+      "includeRelocations": [
+        {
+          "line": 10,
+          "from": "es8389_reg.h",
+          "to": "es8389_reg.h"
+        },
+        {
+          "line": 11,
+          "from": "es8389_codec.h",
+          "to": "../include/es8389_codec.h"
+        },
+        {
+          "line": 12,
+          "from": "es_common.h",
+          "to": "../priv_include/es_common.h"
+        },
+        {
+          "line": 14,
+          "from": "codec_ref_mgr.h",
+          "to": "../priv_include/codec_ref_mgr.h"
+        }
+      ],
+      "semanticPatches": [
+        "propagate-es8389-set-fs-sample-bits-format-errors"
+      ]
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/include/esp_codec_dev.h",
+      "upstreamSha256": "8de66ea2b101b05eb6677ba1904201be2d278adae18ac56375452aef03c85062",
+      "upstreamBytes": 12985,
+      "derivedPath": "include/esp_codec_dev.h",
+      "derivedSha256": "5ad4b60a1fe9a6b614236e21b6306a5e79a31648b5595c96afb05a3594c22e88",
+      "derivedBytes": 13409,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "audio_codec_if.h",
+          "to": "../interface/audio_codec_if.h"
+        },
+        {
+          "line": 10,
+          "from": "audio_codec_data_if.h",
+          "to": "../interface/audio_codec_data_if.h"
+        },
+        {
+          "line": 11,
+          "from": "esp_codec_dev_types.h",
+          "to": "esp_codec_dev_types.h"
+        },
+        {
+          "line": 12,
+          "from": "esp_codec_dev_vol.h",
+          "to": "esp_codec_dev_vol.h"
+        },
+        {
+          "line": 13,
+          "from": "audio_codec_vol_if.h",
+          "to": "../interface/audio_codec_vol_if.h"
+        }
+      ],
+      "semanticPatches": [
+        "require-arduino-esp32-4.0.0-and-idf-6.1.1"
+      ]
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev_os.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/include/esp_codec_dev_os.h",
+      "upstreamSha256": "51cfe15563e7178f6a947d44a9e07dbf4af3a34e4941e5d1ae08bcf67d2a745b",
+      "upstreamBytes": 1367,
+      "derivedPath": "include/esp_codec_dev_os.h",
+      "derivedSha256": "51cfe15563e7178f6a947d44a9e07dbf4af3a34e4941e5d1ae08bcf67d2a745b",
+      "derivedBytes": 1367,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev_types.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/include/esp_codec_dev_types.h",
+      "upstreamSha256": "205d661c86ab22c3b8fb77513b15bb1653cff643eb3ab96c58a506999b560c82",
+      "upstreamBytes": 2981,
+      "derivedPath": "include/esp_codec_dev_types.h",
+      "derivedSha256": "205d661c86ab22c3b8fb77513b15bb1653cff643eb3ab96c58a506999b560c82",
+      "derivedBytes": 2981,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev_defaults.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/include/esp_codec_dev_defaults.h",
+      "upstreamSha256": "a705a2af69fd4b94690eb778c159d94934e53f5ade297691fc2340ae723de9f4",
+      "upstreamBytes": 3946,
+      "derivedPath": "include/esp_codec_dev_defaults.h",
+      "derivedSha256": "70c5b16afccc7badbd5f310707da2ffcad2e3471f1bc83ed2c39c0250be63c44",
+      "derivedBytes": 4016,
+      "includeRelocations": [
+        {
+          "line": 10,
+          "from": "audio_codec_if.h",
+          "to": "../interface/audio_codec_if.h"
+        },
+        {
+          "line": 11,
+          "from": "audio_codec_ctrl_if.h",
+          "to": "../interface/audio_codec_ctrl_if.h"
+        },
+        {
+          "line": 12,
+          "from": "audio_codec_data_if.h",
+          "to": "../interface/audio_codec_data_if.h"
+        },
+        {
+          "line": 13,
+          "from": "audio_codec_gpio_if.h",
+          "to": "../interface/audio_codec_gpio_if.h"
+        },
+        {
+          "line": 37,
+          "from": "es8389_codec.h",
+          "to": "../device/include/es8389_codec.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev_vol.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/include/esp_codec_dev_vol.h",
+      "upstreamSha256": "2ee723bc80dc9cc3478eeaf6920fbce2dc707dfef33d9b4deb2d9175d702c572",
+      "upstreamBytes": 3780,
+      "derivedPath": "include/esp_codec_dev_vol.h",
+      "derivedSha256": "2ee723bc80dc9cc3478eeaf6920fbce2dc707dfef33d9b4deb2d9175d702c572",
+      "derivedBytes": 3780,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "esp_codec_dev_types.h",
+          "to": "esp_codec_dev_types.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "interface/audio_codec_ctrl_if.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/interface/audio_codec_ctrl_if.h",
+      "upstreamSha256": "9f14c65ff4aa108a1d713313bda9d67bd98c11dc3a6678457056f70bd663ec2f",
+      "upstreamBytes": 2287,
+      "derivedPath": "interface/audio_codec_ctrl_if.h",
+      "derivedSha256": "c1270bd2bb42fafabd6dc7f88eee8825095334a616862a176377c109898234ec",
+      "derivedBytes": 2298,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "esp_codec_dev_types.h",
+          "to": "../include/esp_codec_dev_types.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "interface/audio_codec_data_if.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/interface/audio_codec_data_if.h",
+      "upstreamSha256": "3a9a63e4c8f49fa8624f16e835cf8d8cb88d8a6ea5b8028cd24d55ad15468459",
+      "upstreamBytes": 1675,
+      "derivedPath": "interface/audio_codec_data_if.h",
+      "derivedSha256": "fd8a9f3047c0dd7cd1a1f22209cd53b11e13c3583ce5672fbc51aa39e601dc39",
+      "derivedBytes": 1686,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "esp_codec_dev_types.h",
+          "to": "../include/esp_codec_dev_types.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "interface/audio_codec_gpio_if.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/interface/audio_codec_gpio_if.h",
+      "upstreamSha256": "a4e0ccb45810ccbd3c1d7719b0c9f8bb9cf19c31c3f1cff4a8c4910d292feda9",
+      "upstreamBytes": 1331,
+      "derivedPath": "interface/audio_codec_gpio_if.h",
+      "derivedSha256": "a4e0ccb45810ccbd3c1d7719b0c9f8bb9cf19c31c3f1cff4a8c4910d292feda9",
+      "derivedBytes": 1331,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "interface/audio_codec_if.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/interface/audio_codec_if.h",
+      "upstreamSha256": "3b2a798b8e9df3a19bc327a0b7f619bdc902aa99da16519a7f7b586aadb59443",
+      "upstreamBytes": 2277,
+      "derivedPath": "interface/audio_codec_if.h",
+      "derivedSha256": "23b0f0aec6e7a04424c095fbbd6eddb997b7978c8727cfda9c66e453c52b8801",
+      "derivedBytes": 2288,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "esp_codec_dev_types.h",
+          "to": "../include/esp_codec_dev_types.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "interface/audio_codec_vol_if.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/interface/audio_codec_vol_if.h",
+      "upstreamSha256": "d0b980fde0262a21dde7c39fad688a3935c829f80dced02f56fcc821700a0bee",
+      "upstreamBytes": 1222,
+      "derivedPath": "interface/audio_codec_vol_if.h",
+      "derivedSha256": "e01e28265f5da673b451c386845f00f2452c14597385e1a3c3328b80416a4738",
+      "derivedBytes": 1233,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "esp_codec_dev_types.h",
+          "to": "../include/esp_codec_dev_types.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "audio_codec_sw_vol.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/audio_codec_sw_vol.h",
+      "upstreamSha256": "71996ac3c9cf3bfb7f37d5b5dafa8c4fdf023ff68d5d680d9353f9a08ed85001",
+      "upstreamBytes": 577,
+      "derivedPath": "audio_codec_sw_vol.h",
+      "derivedSha256": "013012001f5f7a68e5c0c677eda2831f161d27f6e7bece280ab0411c9fdfc379",
+      "derivedBytes": 587,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "audio_codec_vol_if.h",
+          "to": "interface/audio_codec_vol_if.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "device/include/es8389_codec.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/device/include/es8389_codec.h",
+      "upstreamSha256": "50c7edcc30e24fe3edbb4008d700cb231f7b6210bfd42bb055c6da71e16f21ba",
+      "upstreamBytes": 2131,
+      "derivedPath": "device/include/es8389_codec.h",
+      "derivedSha256": "4b3d4ebf96b9c76a4aec97a9f0353a5be8f5a14bcea397ec1f4616376e94957a",
+      "derivedBytes": 2193,
+      "includeRelocations": [
+        {
+          "line": 10,
+          "from": "audio_codec_if.h",
+          "to": "../../interface/audio_codec_if.h"
+        },
+        {
+          "line": 11,
+          "from": "audio_codec_ctrl_if.h",
+          "to": "../../interface/audio_codec_ctrl_if.h"
+        },
+        {
+          "line": 12,
+          "from": "audio_codec_gpio_if.h",
+          "to": "../../interface/audio_codec_gpio_if.h"
+        },
+        {
+          "line": 13,
+          "from": "esp_codec_dev_vol.h",
+          "to": "../../include/esp_codec_dev_vol.h"
+        }
+      ],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "codec_dev_mirror.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/codec_dev_mirror.h",
+      "upstreamSha256": "82d796af2ea58ff53c40dd5cae5f53c31c1d45ff1914071c04f2e251f4aaf205",
+      "upstreamBytes": 2580,
+      "derivedPath": "codec_dev_mirror.h",
+      "derivedSha256": "82d796af2ea58ff53c40dd5cae5f53c31c1d45ff1914071c04f2e251f4aaf205",
+      "derivedBytes": 2580,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "device/priv_include/es_common.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/device/priv_include/es_common.h",
+      "upstreamSha256": "bbc2d51cbb01d2a2e8d0430252a2fad40a0d1813c0b7bca9765ea2364bc3eb46",
+      "upstreamBytes": 3803,
+      "derivedPath": "device/priv_include/es_common.h",
+      "derivedSha256": "bbc2d51cbb01d2a2e8d0430252a2fad40a0d1813c0b7bca9765ea2364bc3eb46",
+      "derivedBytes": 3803,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "device/es8389/es8389_reg.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/device/es8389/es8389_reg.h",
+      "upstreamSha256": "536e8e49c9b3f63a1905efe171df87b875a3e6d062034ece627f967823caf278",
+      "upstreamBytes": 6932,
+      "derivedPath": "device/es8389/es8389_reg.h",
+      "derivedSha256": "536e8e49c9b3f63a1905efe171df87b875a3e6d062034ece627f967823caf278",
+      "derivedBytes": 6932,
+      "includeRelocations": [],
+      "semanticPatches": []
+    },
+    {
+      "upstreamPath": "device/priv_include/codec_ref_mgr.h",
+      "url": "https://raw.githubusercontent.com/espressif/esp-adf/af7b72fb2b73d4f513d3cede01c13518ab216735/components/esp_codec_dev/device/priv_include/codec_ref_mgr.h",
+      "upstreamSha256": "3e4634bd1c4ae70dc6485d7afb2a706ce080c3eddb185c5c5fc69d736ed28c4e",
+      "upstreamBytes": 1338,
+      "derivedPath": "device/priv_include/codec_ref_mgr.h",
+      "derivedSha256": "9c6137d8a85a63aa7ed4eaf07a37bb7f9cb70c661884b458ab90a34aed677cac",
+      "derivedBytes": 1368,
+      "includeRelocations": [
+        {
+          "line": 9,
+          "from": "audio_codec_ctrl_if.h",
+          "to": "../../interface/audio_codec_ctrl_if.h"
+        },
+        {
+          "line": 10,
+          "from": "esp_codec_dev_os.h",
+          "to": "../../include/esp_codec_dev_os.h"
+        }
+      ],
+      "semanticPatches": []
+    }
+  ],
+  "compileUnits": [
+    "esp_codec_dev.c",
+    "codec_dev_mirror.c",
+    "esp_codec_dev_vol.c",
+    "esp_codec_dev_if.c",
+    "audio_codec_sw_vol.c",
+    "platform/audio_codec_gpio.c",
+    "platform/audio_codec_data_i2s.c",
+    "platform/audio_codec_ctrl_i2c.c",
+    "platform/audio_codec_ctrl_spi.c",
+    "platform/esp_codec_dev_os.c",
+    "device/common/codec_ref_mgr.c",
+    "device/es8389/es8389.c"
+  ],
+  "includeRelocationDiffs": [
+    {
+      "upstreamPath": "esp_codec_dev.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-esp_codec_dev.c.patch",
+      "sha256": "aa5549ae5898df8cb882c6e6e3d92670d80ff9380cf5aa1cc589d72e8dabe37f"
+    },
+    {
+      "upstreamPath": "codec_dev_mirror.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-codec_dev_mirror.c.patch",
+      "sha256": "b3131f01919fcd7ba7370ef50376add80f799bf3365950d7b9f3d6a24d90f8d8"
+    },
+    {
+      "upstreamPath": "esp_codec_dev_vol.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-esp_codec_dev_vol.c.patch",
+      "sha256": "5bb07ec3354fcaecb4a07c72841150bde066c648686dce927431112c871cca24"
+    },
+    {
+      "upstreamPath": "esp_codec_dev_if.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-esp_codec_dev_if.c.patch",
+      "sha256": "6a1697d1f6805695281fd724bfc066197ee6236b46dbb94728a53b6041a3e4ed"
+    },
+    {
+      "upstreamPath": "audio_codec_sw_vol.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-audio_codec_sw_vol.c.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "upstreamPath": "platform/audio_codec_gpio.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-platform_audio_codec_gpio.c.patch",
+      "sha256": "55e5c3b99001615d9dbda5a064bff03901d199d83e3029fdad7b915baf902b7a"
+    },
+    {
+      "upstreamPath": "platform/audio_codec_data_i2s.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-platform_audio_codec_data_i2s.c.patch",
+      "sha256": "813dfc973079ceb9b5da451fc96b02af07ed09fc0000d9bc0155526705a445f8"
+    },
+    {
+      "upstreamPath": "platform/audio_codec_ctrl_i2c.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-platform_audio_codec_ctrl_i2c.c.patch",
+      "sha256": "2d251e9612d8d8d397c3e6462f9aec7f382272c9e90dc17fa1b1b5b68aeb527f"
+    },
+    {
+      "upstreamPath": "platform/audio_codec_ctrl_spi.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-platform_audio_codec_ctrl_spi.c.patch",
+      "sha256": "365585bbffaffebc1e563dd9721572dd3c556c2be6af89cb9b34113ce2cb97b3"
+    },
+    {
+      "upstreamPath": "platform/esp_codec_dev_os.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-platform_esp_codec_dev_os.c.patch",
+      "sha256": "f2c1b4fd9618f5ecdbba144cf3439642f95ca25e476fc14dd6e64f44516eaf08"
+    },
+    {
+      "upstreamPath": "device/common/codec_ref_mgr.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-device_common_codec_ref_mgr.c.patch",
+      "sha256": "4593c0a2bac956fbb28de4d3d3cfb474b50cc876af3a2efb2adcba7231d3f54d"
+    },
+    {
+      "upstreamPath": "device/es8389/es8389.c",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-device_es8389_es8389.c.patch",
+      "sha256": "9ea61030278c79189c92658fd79b363ef11714d3d8e23729811cf95f439ba2a7"
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-include_esp_codec_dev.h.patch",
+      "sha256": "7f3d25e7127b538e1f09406278531d23d4cfa6013166eb6864743b4dca802aee"
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev_defaults.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-include_esp_codec_dev_defaults.h.patch",
+      "sha256": "fe9dc51508c5096c0acf1dfd022b61308cd19913038e63ece9de54e424d9c87f"
+    },
+    {
+      "upstreamPath": "include/esp_codec_dev_vol.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-include_esp_codec_dev_vol.h.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "upstreamPath": "interface/audio_codec_ctrl_if.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-interface_audio_codec_ctrl_if.h.patch",
+      "sha256": "232676e775c3135a082ad7d6fff99aeab6ba1a495752359dfe8c32383422d028"
+    },
+    {
+      "upstreamPath": "interface/audio_codec_data_if.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-interface_audio_codec_data_if.h.patch",
+      "sha256": "6ded6f9adacb226094156db71f35786939cbea46d5dfe5b989220d0026fe11de"
+    },
+    {
+      "upstreamPath": "interface/audio_codec_if.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-interface_audio_codec_if.h.patch",
+      "sha256": "3629a040653341783caa2df2f00c125213b7cbccfec1b26562f6e1632e8530b6"
+    },
+    {
+      "upstreamPath": "interface/audio_codec_vol_if.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-interface_audio_codec_vol_if.h.patch",
+      "sha256": "e03fceb5a65f7122887182ca2fb4772819757f0b16059370c98c4930db1a5bf6"
+    },
+    {
+      "upstreamPath": "audio_codec_sw_vol.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-audio_codec_sw_vol.h.patch",
+      "sha256": "53a1832134c5128c6a1135c90e9ab466f78708c35bededb53df110bb80c679cb"
+    },
+    {
+      "upstreamPath": "device/include/es8389_codec.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-device_include_es8389_codec.h.patch",
+      "sha256": "c5a371bfd545730069215542e2b1cad66c9ed0759b06fc5c8dcb9b8c9ab03411"
+    },
+    {
+      "upstreamPath": "device/priv_include/codec_ref_mgr.h",
+      "file": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\vendor-diff-device_priv_include_codec_ref_mgr.h.patch",
+      "sha256": "1591f7d9b0b03814f9c1377f9a2c254e3596ed7f0073feb9aff74f92da603648"
+    }
+  ],
+  "patchPolicies": [
+    "es8389_set_fs propagates sample/bits/format failures",
+    "esp_codec_dev_open aborts and best-effort disables codec/data plus clears opened flags on format/enable failures; externalPA must stayoff",
+    "_i2s_data_write timeout10ms, shortbytecount rejects, reconfiguration returnsWRONG_STATE instead of sleeping/success",
+    "Korvo uses the I2C master bus, I2S channel handles and SPI2_HOST provided by its ESP-IDF SDK."
+  ],
+  "limitations": [
+    "Open rollback cannot guarantee physical codec registers restored after I2C fault. The parent must keep PA off, end owned interfaces, and explicitly retry.",
+    "No unsupported coefficient is fabricated. Native profile guard permits16000/48000 with no_dac_ref=true/use_mclk=false, bits16/stereo/32Fs.",
+    "Upstream CMake/Kconfig/manifest are provenance in upstream/, not an unchanged complete IDF component. This is the12C/16h ES8389-only closure; no unrelated firmware.",
+    "Upstream esp_codec_dev_types.h reports ESP_CODEC_DEV_VERSION1.6.0 although fixed commit manifest is1.6.2; preserved unchanged. Use fixed commit/source.json for version provenance."
+  ],
+  "layout": {
+    "recordedAt": "2026-10-31T16:37:00.913Z",
+    "revision": 2,
+    "tree": "upstream-relative C/header tree at vendor root",
+    "exportDestination": "NiceGame/src/audio_codec/<tree>",
+    "runtimeByteChangesDuringLayoutMove": 0,
+    "metadataOnly": "source.json derivedPath entries changed; existing C/h contentSHA all unchanged",
+    "beforeManifest": "D:\\Git\\ailyProject\\nice_gfx\\nice_game_studio\\reports\\audio-readiness\\codec162-source-2026-10-31T16-11-44.662Z\\layout-v1-history\\source.json"
+  },
+  "toolchain": {
+    "arduinoEsp32Minimum": "4.0.0",
+    "espIdfMinimum": "6.1.1"
+  }
+}
