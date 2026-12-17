@@ -1,0 +1,94 @@
+--- a/host/drivers/transport/sdio/sdio_drv.c
++++ b/host/drivers/transport/sdio/sdio_drv.c
+@@ -1010,63 +1010,34 @@
+ }
+ 
+ // extract packets from the stream and push on to the queue
+-static esp_err_t sdio_push_data_to_queue(uint8_t * buf, uint32_t buf_len)
+-{
+-	uint8_t * pkt_rxbuff = NULL;
+-	uint16_t len = 0;
+-	uint16_t offset = 0;
+-	uint32_t packet_size;
+-
+-	// break up the data stream into packets to send to the queue
+-	do {
+-		if (!is_valid_sdio_rx_packet(buf, &len, &offset)) {
+-			/* Have to drop packets in the stream as we cannot decode
+-			 * them after this error */
+-			ESP_LOGE(TAG, "Dropping packet(s) from stream");
+-			/* TODO: Free by caller? */
+-			return ESP_FAIL;
+-		}
+-		/* Allocate rx buffer */
+-		pkt_rxbuff = sdio_buffer_alloc(MEMSET_REQUIRED);
+-		if (!pkt_rxbuff) {
+-			if (!mempool_oom_logged) {
+-				ESP_LOGW(TAG, "mempool OOM start (RX)");
+-				mempool_oom_logged = true;
+-			}
+-			/* Skip this packet and continue processing remaining stream data */
+-			packet_size = len + offset;
+-			if (packet_size > buf_len) {
+-				return ESP_FAIL;
+-			}
+-			buf_len -= packet_size;
+-			buf     += packet_size;
+-			continue;
+-		}
+-
+-		if (mempool_oom_logged) {
+-			ESP_LOGW(TAG, "mempool OOM end");
+-			mempool_oom_logged = false;
+-		}
+-
+-		packet_size = len + offset;
+-		if (packet_size > buf_len) {
+-			ESP_LOGE(TAG, "packet size[%lu]>[%lu] too big for remaining stream data",
+-					packet_size, buf_len);
+-			sdio_buffer_free(pkt_rxbuff);
+-			return ESP_FAIL;
+-		}
+-		memcpy(pkt_rxbuff, buf, packet_size);
+-
+-		if (sdio_push_pkt_to_queue(pkt_rxbuff, len, offset)) {
+-			ESP_LOGI(TAG, "Failed to push a packet to queue from stream");
+-		}
+-
+-		// move to the next packet in the stream
+-		buf_len -= packet_size;
+-		buf     += packet_size;
+-	} while (buf_len);
+-
+-	return ESP_OK;
++static esp_err_t sdio_push_data_to_queue(uint8_t *buf, uint32_t buf_len)
++{
++    /* ESP-Hosted 3.0.2 CP in SW_AGGR mode. Each frame starts on a
++       4-byte boundary. A zero payload ends the padded aggregate. */
++    while (buf_len > sizeof(struct esp_payload_header)) {
++        const struct esp_payload_header *h = (const struct esp_payload_header *)buf;
++        uint16_t len = le16toh(h->len), offset = le16toh(h->offset);
++        if (len == 0) break;
++        const uint32_t size = (uint32_t)len + offset;
++        if (size > buf_len || size > SDIO_BLOCK_SIZE ||
++            !is_valid_sdio_rx_packet(buf, &len, &offset)) {
++            ESP_LOGE(TAG, "invalid aggregate len=%u offset=%u remaining=%lu",len,offset,buf_len);
++            return ESP_FAIL;
++        }
++        uint8_t *pkt = sdio_buffer_alloc(MEMSET_REQUIRED);
++        if (pkt) {
++            memcpy(pkt, buf, size);
++            sdio_push_pkt_to_queue(pkt, len, offset);
++        } else if (!mempool_oom_logged) {
++            ESP_LOGW(TAG, "mempool OOM (RX)");
++            mempool_oom_logged = true;
++        }
++        const uint32_t stride = (size + 3u) & ~3u;
++        if (stride >= buf_len) break;
++        buf += stride;
++        buf_len -= stride;
++    }
++    return ESP_OK;
+ }
+ #endif
+ 

@@ -1,0 +1,10 @@
+# Keep the NVS, PHY calibration and factory animation at their original addresses.
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,0x6000,
+phy_init,data,phy,0xf000,0x1000,
+app0,app,ota_0,0x10000,0x600000,
+efc,data,spiffs,0x610000,0x100000,
+otadata,data,ota,0x710000,0x2000,
+app1,app,ota_1,0x720000,0x340000,
+ffat,data,fat,0xa60000,0x590000,
+coredump,data,coredump,0xff0000,0x10000,

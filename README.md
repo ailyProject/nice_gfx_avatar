@@ -10,7 +10,7 @@ For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://githu
 
 ## Demo
 
-四个 Arduino 示例展示三套形象。BluePlayer 和 CustomAvatar 分别演示卡通和真人肖像，FullBody 和 KorvoAvatar 用同一个全身模型演示动作与场景交互。
+五个 Arduino 示例展示三套形象。BluePlayer 和 CustomAvatar 分别演示卡通和真人肖像，FullBody、KorvoAvatar 和 BlueTalk 复用全身小蓝，分别演示动作、场景交互和联网语音对话。
 
 ### BluePlayer · 小蓝语音肖像
 
@@ -35,6 +35,12 @@ For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://githu
 全身小蓝站在场景中央。点左侧按钮可随机切换动作或表情。右侧「音频1」「音频2」「音频3」依次对应 `dp1.mp3`、`dp2.mp3`、`dp3.mp3`，并分别切换到嵌入式实验室、公司工位和深圳 Maker Faire 场景。下图是实验室场景的实机回读画面。[打开 KorvoAvatar 草图](examples/KorvoAvatar/KorvoAvatar.ino)
 
 ![KorvoAvatar 实机画面：全身小蓝站在实验室中，两侧分别是动作、表情和语音按钮](docs/images/korvo-avatar.png)
+
+### BlueTalk · 全身小蓝语音对话
+
+小蓝在深圳 Maker Faire 展位前与人对话。轻触屏幕或说「小蓝小蓝」即可唤醒，口型跟随回复声音，表情和动作随对话变化。触屏可配网、调音量和修改唤醒词。示例面向 ESP32-P4X + C5、ST7102 和 ES8311，需要小智 Arduino 库及随附的 C5 编译脚本。[打开 BlueTalk 草图](examples/BlueTalk/BlueTalk.ino) · [编译、分区和使用说明](examples/BlueTalk/README.md)
+
+![BlueTalk 展会场景：全身小蓝站在深圳 Maker Faire 展台前](examples/BlueTalk/preview.png)
 
 ## 安装
 
