@@ -2,7 +2,7 @@
 
 A 2D talking avatar library for embedded displays, with on-device lip sync, facial expressions, and full-body gestures.
 
-NICE GFX Avatar 是用于嵌入式屏幕的二维数字人动画库。它根据单声道 PCM 音频驱动口型，将人物绘制到应用提供的 RGB565 帧缓冲。每个 `NiceGfxAvatar` 实例独立控制一个人物，可以在同一块屏幕上绘制多个实例。人物数据由应用选择，三个示例模型均位于 `examples/` 中。
+NICE GFX Avatar 是用于嵌入式屏幕的二维数字人动画库。它根据单声道 PCM 音频驱动口型，将人物绘制到应用提供的 RGB565 帧缓冲。每个 `NiceGfxAvatar` 实例独立控制一个人物，可以在同一块屏幕上绘制多个实例。人物数据由应用选择，四个示例模型均位于 `examples/` 中。
 
 [Demo](#demo) · [安装](#安装) · [基本用法](#基本用法) · [从 Flash 或 SD 卡加载角色](#从-flash-或-sd-卡加载角色) · [从内存加载角色](#从内存加载角色) · [全身动作与语音](#全身动作与语音)
 
@@ -10,7 +10,7 @@ For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://githu
 
 ## Demo
 
-五个 Arduino 示例展示三套形象。BluePlayer 和 CustomAvatar 分别演示卡通和真人肖像，FullBody、KorvoAvatar 和 BlueTalk 复用全身小蓝，分别演示动作、场景交互和联网语音对话。
+六个 Arduino 示例展示四套形象。BluePlayer 和 CustomAvatar 分别演示卡通和真人肖像，XiaoDeng 展示小灯的动态表情。FullBody、KorvoAvatar 和 BlueTalk 复用全身小蓝，分别演示动作、场景交互和联网语音对话。
 
 ### BluePlayer · 小蓝语音肖像
 
@@ -23,6 +23,14 @@ For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://githu
 黑色短发女性的肖像以透明背景叠加到画布中央。示例静音轮播表情、五个元音口型和闭口状态，可以看到眨眼和说话时的嘴部变化。串口发送 `f` 可以从 FFat 加载自己的 `/character.nsc`，`m` 恢复示例肖像。[打开 CustomAvatar 草图](examples/CustomAvatar/CustomAvatar.ino)
 
 ![CustomAvatar 预览：透明背景上的黑发女性肖像正在演示口型](docs/images/custom-avatar.png)
+
+### XiaoDeng · 小灯数字表情包
+
+小灯是一颗蓝色 LED，拥有 72 个动态表情。示例从「开心」开始轮播，每段播放 3.2 秒，切换时用 0.32 秒的眨眼和转身衔接。串口发送 `01`–`72` 即可循环播放指定表情，例如 `07` 相爱、`43` 说话、`71` 点赞。发送 `a` 恢复轮播，`?` 查看中英文对照表。
+
+[打开 XiaoDeng 草图](examples/XiaoDeng/XiaoDeng.ino) · [离线 HTML 演示](examples/XiaoDeng/preview/index.html) · [表情图鉴与使用说明](examples/XiaoDeng/README.md)
+
+![小灯的相爱、开心、说话和点赞动画](docs/images/xiao-deng.gif)
 
 ### FullBody · 全身动作
 
@@ -54,6 +62,7 @@ For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://githu
 | --- | --- | --- |
 | 小蓝肖像 | [BluePlayer/src/model](examples/BluePlayer/src/model) | `NiceGfxAvatar avatar(BluePortrait);` |
 | 黑发女性肖像 | [CustomAvatar/src/model](examples/CustomAvatar/src/model) | `NiceGfxAvatar avatar(BlackBobPortrait);` |
+| 小灯 | [XiaoDeng/src/model](examples/XiaoDeng/src/model) | `NiceGfxAvatar avatar(XiaoDeng);` |
 | 全身小蓝 | [FullBody/src/model](examples/FullBody/src/model) | `NiceGfxAvatar avatar(BlueFullBody);` |
 
 下面以小蓝肖像为例。在 `setup()` 中调用一次 `startAvatar()`，播放音频时将采样送入 `onPlaybackBlock()`，显示循环中逐帧调用 `drawFrame()`，再把帧缓冲提交到屏幕。
@@ -90,7 +99,7 @@ bool drawFrame(float dtSeconds, Surface screen) {
 
 | 调用 | 绘制效果 |
 | --- | --- |
-| `avatar.draw(screen)` | 将整个画布交给模型。示例肖像从左上角按原尺寸绘制，全身小蓝使用整块画布取景。 |
+| `avatar.draw(screen)` | 将整个画布交给模型。示例肖像从左上角按原尺寸绘制，小灯等比缩放并居中，全身小蓝使用整块画布取景。 |
 | `avatar.draw(screen, x, y)` | 在指定左上角按模型原始尺寸绘制。 |
 | `avatar.draw(screen, x, y, w, h)` | 保持宽高比，将模型居中放入指定矩形。矩形内多出的边距保留原有像素。 |
 
@@ -125,6 +134,8 @@ bool drawPair(Surface screen, float dtSeconds, const Speech& leftSpeech, const S
 `voice.push(pcm256)` 每次分析 16 毫秒音频，返回的 `Speech` 包含口型（闭口、A、I、U、E、O）、张口幅度、圆唇程度和音量。每路连续音频使用一个 `Voice` 实例。切换音源或跳播时，先调用 `voice.reset()` 清除上一段语音的状态。
 
 调用 `avatar.setExpression("happy")` 可以切换表情。每帧用 `avatar.update(dtSeconds, speech)` 同步口型，音频停止后继续传入 `Speech{}`。短停顿时人物会合唇，安静 2 秒后嘴部逐渐恢复当前表情。最近一次发声或表情指令过去 10 秒后，人物回到平静。真人肖像还可以用 `avatar.update(dtSeconds, speech, 0.f)` 让头部微动逐渐停稳，同时保留口型和表情。
+
+小灯支持下列 23 个通用表情键。要从全部 72 个动画中选择，先在 `begin()` 成功后调用 `auto* player = xiao_deng::player(avatar);`。例如 `player->play("thumbs_up")`、`player->play("点赞")` 和 `player->play(71)` 都会播放「点赞」。[小灯的表情选择与语音口型](examples/XiaoDeng/README.md#在自己的草图中使用)
 
 `setExpression()` 接受以下表情键。
 
