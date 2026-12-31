@@ -4,9 +4,15 @@ A 2D talking avatar library for embedded displays, with on-device lip sync, faci
 
 NICE GFX Avatar 是用于嵌入式屏幕的二维数字人动画库。它根据单声道 PCM 音频驱动口型，将人物绘制到应用提供的 RGB565 帧缓冲。每个 `NiceGfxAvatar` 实例独立控制一个人物，可以在同一块屏幕上绘制多个实例。人物数据由应用选择，四个示例模型均位于 `examples/` 中。
 
-[Demo](#demo) · [安装](#安装) · [基本用法](#基本用法) · [从 Flash 或 SD 卡加载角色](#从-flash-或-sd-卡加载角色) · [从内存加载角色](#从内存加载角色) · [全身动作与语音](#全身动作与语音)
+[商用说明](#商用说明) · [Demo](#demo) · [安装](#安装) · [基本用法](#基本用法) · [从 Flash 或 SD 卡加载角色](#从-flash-或-sd-卡加载角色) · [从内存加载角色](#从内存加载角色) · [全身动作与语音](#全身动作与语音)
 
 For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://github.com/ailyProject/nice-gfx/archive/3d75316c280cc15e08ce858553918e3113939458.zip) at commit `3d75316`.
+
+## 商用说明
+
+**NICE GFX Avatar 库可用于商业项目。随库提供的示例虚拟形象不可商用。** 这些形象包括小蓝肖像、黑发女性肖像、小灯和全身小蓝。商业项目请使用自行创作或已获得商用授权的虚拟形象。
+
+You may use the NICE GFX Avatar library commercially. The sample avatars included with the library are for non-commercial use only.
 
 ## Demo
 
@@ -27,6 +33,8 @@ For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://githu
 ### XiaoDeng · 小灯数字表情包
 
 小灯是一颗蓝色 LED，拥有 72 个动态表情。示例从「开心」开始轮播，每段播放 3.2 秒，切换时用 0.32 秒的眨眼和转身衔接。串口发送 `01`–`72` 即可循环播放指定表情，例如 `07` 相爱、`43` 说话、`71` 点赞。发送 `a` 恢复轮播，`?` 查看中英文对照表。
+
+发送 `v` 可播放内置对白，小灯会切到「说话」并按扬声器播放进度对口型。再次发送 `v` 切到下一段，发送 `s` 停止。离线 HTML 演示也支持试听对白和导入本地音频。
 
 [打开 XiaoDeng 草图](examples/XiaoDeng/XiaoDeng.ino) · [离线 HTML 演示](examples/XiaoDeng/preview/index.html) · [表情图鉴与使用说明](examples/XiaoDeng/README.md)
 
@@ -58,7 +66,7 @@ For Arduino, install the verified [NICE_GFX 1.0.0 source snapshot](https://githu
 
 使用头文件模型时，只需把所选形象的整个 `src/model` 目录复制到自己的草图中，引入模型头文件，并在 `setup()` 中调用无参的 `avatar.begin()`。构造函数的第二个可选参数指定 RGB565 底色，例如 `NiceGfxAvatar avatar(BluePortrait, 0xFFFF);`。也可以创建空实例，在运行时从文件系统加载分层肖像。[文件加载示例](#从-flash-或-sd-卡加载角色)
 
-| 形象 | 复制的模型目录 | 对象声明 |
+| 示例形象（不可商用） | 复制的模型目录 | 对象声明 |
 | --- | --- | --- |
 | 小蓝肖像 | [BluePlayer/src/model](examples/BluePlayer/src/model) | `NiceGfxAvatar avatar(BluePortrait);` |
 | 黑发女性肖像 | [CustomAvatar/src/model](examples/CustomAvatar/src/model) | `NiceGfxAvatar avatar(BlackBobPortrait);` |

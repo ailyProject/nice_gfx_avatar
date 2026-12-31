@@ -52,6 +52,15 @@ public:
         if (!enabled) remainingUs_ = 0;
     }
 
+    // Pin the live mouth during a known playback interval, including long
+    // pauses. Otherwise speech detection releases the mouth after two seconds.
+    void setSpeechActive(bool active) {
+        const unsigned prev = visibleClip();
+        speechActive_ = active;
+        if (!active) voiceHold_ = 0;
+        if (prev != visibleClip()) restart(true);
+    }
+
     void setMood(Mood mood) override {
         const unsigned next = moodClip(mood);
         if (!followMood_ || clip_ != next) select(next, true);
@@ -84,7 +93,8 @@ public:
         // selections loop until the application makes another selection.
         if (followMood_ && updated_ && clip_ != moodClip(pose.mood))
             select(moodClip(pose.mood), true);
-        auto lamp = detail::Sample::at(visibleClip()*FrameCount + frame(), voiceHold_ > 0 ? &pose : nullptr);
+        const bool live = speechActive_ || voiceHold_ > 0;
+        auto lamp = detail::Sample::at(visibleClip()*FrameCount + frame(), live ? &pose : nullptr);
         if (remainingUs_) {
             const float t = 1.f - float(remainingUs_) / (TransitionFrames*FrameUs);
             lamp = detail::Sample::between(from_, lamp, t);
@@ -110,7 +120,7 @@ private:
     }
     unsigned visibleClip() const {
         constexpr unsigned talk = 43-1; // 说话
-        return voiceHold_ > 0 && followMood_ && clip_ == moodClip(Mood::Calm) ? talk : clip_;
+        return (speechActive_ || voiceHold_ > 0) && followMood_ && clip_ == moodClip(Mood::Calm) ? talk : clip_;
     }
     void restart(bool change) {
         // If a command interrupts a blink, continue from the last image the
@@ -132,6 +142,7 @@ private:
     unsigned clip_ = moodClip(Mood::Calm);
     unsigned timeUs_ = 0, remainingUs_ = 0;
     float voiceHold_ = 0;
+    bool speechActive_ = false;
     bool followMood_ = true, updated_ = false, transitions_ = true, hasFrame_ = false;
 };
 

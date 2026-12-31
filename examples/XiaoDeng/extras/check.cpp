@@ -97,6 +97,21 @@ int main() {
         }
         CHECK(changed > 10);
     }
+    // An explicit playback interval keeps the mouth closed through long
+    // pauses. Releasing it restores the original frame without a time jump.
+    player->setSpeechActive(true);
+    for (unsigned i = 0; i < 60; ++i) {
+        avatar.update(.04f);
+        other.update(.04f);
+    }
+    render();
+    std::fill(silent.begin(), silent.end(), 0x1234);
+    CHECK(other.draw({silent.data(), side, side, stride}));
+    CHECK(pixels != silent);
+    player->setSpeechActive(false);
+    render();
+    CHECK(pixels == silent);
+
     CHECK(player->play("thumbs_up") && player->number() == 71);
     CHECK(xd::player(other)->number() == 43);
 

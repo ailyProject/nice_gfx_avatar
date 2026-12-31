@@ -23,7 +23,7 @@ constexpr unsigned blockUs=16000;
 #endif
 #endif
 constexpr gpio_num_t amp=gpio_num_t(NICE_GFX_AVATAR_AMP_GPIO);
-struct BlockInfo { Speech speech{}; unsigned seq=~0u; };
+struct BlockInfo { Speech speech{}; unsigned seq=~0u; int clip=-1; };
 static BlockInfo ahead[ringSize];
 static portMUX_TYPE lock=portMUX_INITIALIZER_UNLOCKED;
 static std::atomic<unsigned> completed{0}, errors{0}, voiceMask{0};
@@ -33,7 +33,11 @@ static std::atomic<int> requested{-1};
 static i2s_chan_handle_t tx;
 static Voice voice;
 static uint32_t blockStartedUs=0;
-inline Speech current(uint32_t leadUs=0){
+// Stop on the audio task. Blocks already queued to the DAC are still audible.
+constexpr int stopCommand=-2;
+inline void stop(){requested.store(stopCommand);}
+inline Speech current(uint32_t leadUs=0, int* clip=nullptr){
+    if(clip)*clip=-1;
     if(!running.load())return {};
     portENTER_CRITICAL(&lock);
     const unsigned playing=completed.load(std::memory_order_relaxed);
@@ -43,7 +47,9 @@ inline Speech current(uint32_t leadUs=0){
     const unsigned seq=playing+offset;
     const BlockInfo info=ahead[seq%ringSize];
     portEXIT_CRITICAL(&lock);
-    return info.seq==seq?info.speech:Speech{};
+    if(info.seq!=seq)return {};
+    if(clip)*clip=info.clip;
+    return info.speech;
 }
 static bool IRAM_ATTR sent(i2s_chan_handle_t,i2s_event_data_t*,void*){
     if(running.load(std::memory_order_relaxed)){
@@ -57,14 +63,21 @@ static bool IRAM_ATTR sent(i2s_chan_handle_t,i2s_event_data_t*,void*){
 inline void pump(void*) {
     unsigned seq=0, nextClip=0;
     unsigned char* input=nullptr;
-    int remaining=0, available=0, cursor=0;
+    int remaining=0, available=0, cursor=0, activeClip=-1;
     HMP3Decoder decoder=nullptr;
     int16_t decoded[1152],mono[block],stereo[block*2];
     for(;;++seq){
         BlockInfo info{};
         int command=requested.exchange(-1);
+        if(command==stopCommand){
+            if(decoder)MP3FreeDecoder(decoder);
+            decoder=nullptr;
+            repeatPlaylist=false;
+            voice.reset();
+        }
         if(command<0 && repeatPlaylist && !decoder) command=nextClip;
         if(command>=0){
+            activeClip=command;
             if(decoder)MP3FreeDecoder(decoder);
             decoder=MP3InitDecoder();
             if(!decoder){++errors;Serial.println("MP3 decoder allocation failed");break;}
@@ -76,6 +89,7 @@ inline void pump(void*) {
             voice.reset();
         }
         info.seq=seq;
+        info.clip=decoder?activeClip:-1;
         memset(mono,0,sizeof mono);
         for(int out=0;decoder && out<block;){
             if(cursor==available){
@@ -120,14 +134,18 @@ inline void pump(void*) {
     gpio_set_level(amp,0);
     vTaskDelete(nullptr);
 }
-inline bool begin(bool repeat=false, int playbackVolume=58) {
+inline bool begin(bool repeat=false, int playbackVolume=58, bool reuseBus=true) {
     repeatPlaylist=repeat;
     gpio_set_direction(amp,GPIO_MODE_OUTPUT);gpio_set_level(amp,0);
     i2c_master_bus_config_t cfg{};
     cfg.i2c_port=I2C_NUM_0;cfg.sda_io_num=GPIO_NUM_7;cfg.scl_io_num=GPIO_NUM_8;
     cfg.clk_source=I2C_CLK_SRC_DEFAULT;cfg.glitch_ignore_cnt=7;cfg.flags.enable_internal_pullup=true;
     i2c_master_bus_handle_t bus{};
-    if(i2c_master_get_bus_handle(I2C_NUM_0,&bus)!=ESP_OK && i2c_new_master_bus(&cfg,&bus)!=ESP_OK)return false;
+    // Looking up an unopened bus emits an error on ESP-IDF 6.1. Sketches
+    // that own I2C0 can create it directly, without the shared-bus lookup.
+    if(!reuseBus || i2c_master_get_bus_handle(I2C_NUM_0,&bus)!=ESP_OK) {
+        if(i2c_new_master_bus(&cfg,&bus)!=ESP_OK)return false;
+    }
     if(i2c_master_probe(bus,ES8311_ADDRESS_0,100)!=ESP_OK)return false;
     i2s_chan_config_t ch=I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0,I2S_ROLE_MASTER);
     ch.dma_frame_num=block;ch.dma_desc_num=descriptors;ch.auto_clear_after_cb=true;
